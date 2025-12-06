@@ -1,0 +1,363 @@
+body {
+      background: radial-gradient(circle at bottom right, #4b003b, #26001f, #000);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      text-align: center;
+    }
+
+    /* Romantic Header */
+   header {
+    position: fixed;         /* 👈 stays on top */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    padding: 20px 0;         /* smaller padding for navbar style */
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    background: transparent; /* starts transparent */
+    color: #fff;
+    text-shadow: 0 0 25px rgba(255, 192, 203, 0.4);
+    transition: background-color 0.5s ease, padding 0.3s ease;
+    backdrop-filter: blur(6px); /* subtle blur effect when color shows */
+    -webkit-background-clip: text;
+    color: #ff66b2;
+}
+
+    /* Background color appears when scrolled */
+    header.scrolled {
+    background: rgba(255, 105, 180, 0.8); /* pink glow background */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    padding: 15px 0;
+    color: white;
+    }
+
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    section {
+      padding: 70px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    section:first-of-type {
+        margin-top: 120px; /* space below fixed header */
+    }
+
+
+    /* Image animations (stronger sway) */
+    .love-img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.4);
+      opacity: 0;
+      transform: translateY(0);
+      animation: fadeUp 1.2s ease forwards, sway 4s ease-in-out infinite;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* More visible left-right shake */
+    @keyframes sway {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-25px); }
+      75% { transform: translateX(25px); }
+    }
+
+    .quote {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      background: linear-gradient(90deg, #ffb6c1, #ff69b4, #ffb6c1);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 15px rgba(255, 192, 203, 0.4);
+      animation: shimmer 6s linear infinite, fadeUp 1.5s ease forwards;
+      opacity: 0;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      color: rgba(255, 182, 193, 0.7);
+      font-size: 18px;
+      animation: floatUp 9s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 0.8; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .closing {
+      text-align: center;
+      padding: 30px 0;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      background: linear-gradient(90deg, #ff66b2, #ff99cc, #ffffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(255, 192, 203, 0.6);
+      opacity: 0;
+      animation: fadeUp 2s ease forwards, shimmer 8s linear infinite;
+    }
+
+    @media (max-width: 768px) {
+      .quote {
+        font-size: 1rem;
+        text-align: center;
+      }
+      .love-img {
+        max-width: 220px;
+      }
+      header {
+        font-size: 1.8rem;
+        padding: 40px 0;
+      }
+    }
+
+    audio {
+      display: none;
+    }
+
+    .gallery-wrapper {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 15px;
+      animation: scrollGallery 40s linear infinite;
+    }
+
+    .gallery img, .gallery video {
+      width: 250px;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover, .gallery video:hover {
+      transform: scale(1.05);
+    }
+
+    /* Animation for continuous scrolling */
+    @keyframes scrollGallery {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .gallery img {
+        width: 160px;
+        height: 330px;
+      }
+      .gallery {
+      animation: scrollGallery 40s linear infinite;
+    }
+    
+    }
+
+    
+
+    .open-btn {
+      margin-top: 10px; /* keep close to text */
+      background: linear-gradient(90deg, #ff69b4, #ff1493);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+    }
+
+    .open-btn:hover {
+      background: linear-gradient(90deg, #ff85c1, #ff4da6);
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.7);
+    }
+
+    .digital-date {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 25px;
+    border-radius: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.5rem;
+    color: #ff69b4;
+    letter-spacing: 2px;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+    text-transform: uppercase;
+    margin-top: 10px;
+    animation: glowPulse 2s infinite alternate;
+  }
+
+  /* Add this new scroll effect for the digital date */
+.digital-date.scrolled {
+  background: #fff !important;
+  color: #ff1493 !important;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+  animation: glowPulse 2s infinite alternate;
+}
+
+
+  @keyframes glowPulse {
+    from {
+      box-shadow: 0 0 10px rgba(255, 105, 180, 0.4);
+      color: #ff85c1;
+    }
+    to {
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.9);
+      color: #ff1493;
+    }
+  }
+
+  @media (max-width: 768px) {
+  .digital-date  {
+    font-size: 1rem; /* 👈 smaller font on tablets and phones */
+    margin-right: 3px;
+    padding: 8px 15px;
+  }
+  .open-btn{
+    padding: 6px 12px;
+    font-size: 1rem;
+    margin-left: 3px;
+  }
+  header{
+    padding: 10px 0;  
+    font-size: 1rem;
+    padding-top: 5px
+  }
+}
+
+@media (max-width: 830px) {
+  .digital-date  {
+    font-size: 1rem; /* 👈 smaller font on tablets and phones */
+    margin-right: 3px;
+    padding: 8px 15px;
+  }
+  .open-btn{
+    padding: 6px 12px;
+    font-size: 1rem;
+    margin-left: 3px;
+  }
+  header{
+    padding: 10px 0;  
+    font-size: 1.2rem;
+    padding-top: 5px
+  }
+}
+
+@media (max-width: 480px) {
+  .digital-date{
+    font-size: 0.6rem; /* 👈 smaller on very small phones */
+    padding: 5px 10px;
+    margin-right: 3px;
+  }
+  .open-btn{
+    padding: 3px 6px;
+    font-size: 0.6rem;
+    margin-left: 3px;
+  }
+  header{
+    padding: 10px 0;  
+    font-size: 0.7rem;
+  }
+  section{
+    padding: 20px 0;
+  }
+}
+
+.video-banner {
+    position: relative;
+    width: 100%;
+    height: 110vh; /* adjust height as needed */
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .video-banner video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ✅ ensures video fills the container nicely */
+  }
+
+  /* Make height adjust on smaller screens */
+  @media (max-width: 768px) {
+    .video-banner {
+      height: 50vh; /* shorter height on tablets */
+    }
+  }
+
+  @media (max-width: 480px) {
+    .video-banner {
+      height: 50vh; /* even shorter on small phones */
+    }
+    .closing{
+        font-size: 0.9rem;
+    }
+  }
+
+
+
+
+  /* Make carousel images uniform */
+#productCarousel img, #productCarousel video {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 20px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Price text */
+#productCarousel strong {
+  color: #222;
+}
+
+/* Adjust carousel control buttons */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-size: 60%;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 5%;
+}
+
+/* Responsive layout: 2 columns on small screens */
+@media (max-width: 768px) {
+  #productCarousel .col-md-3 {
+    flex: 0 0 50%;
+    max-width: 43%;
+  }
+  #productCarousel img, #productCarousel video {
+  width: 160px;
+  height: 330px;
+}
+}
+
+/* Slight spacing between slides */
+#productCarousel .row > div {
+  padding: 20px;
+}

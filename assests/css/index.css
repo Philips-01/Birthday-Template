@@ -1,0 +1,107 @@
+body {
+      height: 100vh;
+      margin: 0;
+      background: radial-gradient(circle at top left, #3b0a45, #1a001f, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    .envelope {
+      position: relative;
+      width: 220px;
+      height: 140px;
+      background: #a64ca6;
+      border-radius: 6px;
+      box-shadow: 0 0 25px rgba(255, 0, 255, 0.3);
+      overflow: hidden;
+      animation: glow 2s infinite alternate;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70%;
+      background: linear-gradient(to bottom right, #c26ec9, #a64ca6);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      animation: openFlap 3s ease-in-out forwards;
+    }
+
+    @keyframes openFlap {
+      0% { transform: rotateX(0deg); }
+      50% { transform: rotateX(-60deg); }
+      100% { transform: rotateX(-50deg); }
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 20px #ff00ff; }
+      to { box-shadow: 0 0 40px #ff66ff; }
+    }
+
+    .message {
+      margin-top: 40px;
+      font-size: 1.3rem;
+      opacity: 0;
+      animation: fadeIn 4s ease-in-out forwards 2s;
+    }
+
+    .message_bday {
+      margin-top: 40px;
+      font-size: 2rem;
+      font-family: "Playwrite DE SAS", cursive;
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+    }
+
+    .open-btn {
+      margin-top: 10px; /* keep close to text */
+      background: linear-gradient(90deg, #ff69b4, #ff1493);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .open-btn.show {
+      opacity: 1;
+    }
+
+    .open-btn:hover {
+      background: linear-gradient(90deg, #ff85c1, #ff4da6);
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.7);
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .countdown {
+      margin-top: 15px;
+      font-size: 2rem;
+      letter-spacing: 3px;
+      font-weight: bold;
+      color: #ff69b4;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+      transition: opacity 1s ease;
+      opacity: 0.9;
+    }
+
+    .countdown.hide {
+      opacity: 0;
+    }
